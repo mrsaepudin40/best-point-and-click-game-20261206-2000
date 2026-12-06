@@ -12,6 +12,16 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
+// LANTERN OF THE LAST TIDE — entrypoint for this point-and-click entry.
+// Pip must relight the cold brass lamp before dawn so the Kestrel finds
+// the harbour; this program simply hands the finished game in. It copies
+// the static game/ folder and the screenshots/ renders into the output
+// directory, then writes the dossier summary the judge reads. Nothing
+// here touches the network, and the same input always yields the same
+// output bytes, so the entry can be rebuilt and compared exactly.
+const ENTRY_TITLE = 'LANTERN OF THE LAST TIDE';
+const ENTRY_GENRE = 'point and click adventure';
+console.log(`${ENTRY_TITLE} (${ENTRY_GENRE}): packaging game, screenshots and dossier`);
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
